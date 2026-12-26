@@ -29,10 +29,12 @@ export function Dialogo({ abierto, alCerrar, titulo, children, acciones }: Props
     let afuera = false;
     const baja = (e: PointerEvent) => { afuera = e.target === ref.current; };
     // Seleccionar texto y soltar fuera no debe cerrar: el clic tiene que empezar y acabar en el fondo.
-    const clic = (e: MouseEvent) => { if (afuera && e.target === ref.current) cerrar.current(); };
+    const sube = (e: PointerEvent) => { afuera &&= e.target === ref.current; };
+    const clic = () => { if (afuera) cerrar.current(); afuera = false; };
     document.addEventListener('pointerdown', baja);
+    document.addEventListener('pointerup', sube);
     document.addEventListener('click', clic);
-    return () => { document.removeEventListener('pointerdown', baja); document.removeEventListener('click', clic); };
+    return () => { document.removeEventListener('pointerdown', baja); document.removeEventListener('pointerup', sube); document.removeEventListener('click', clic); };
   }, [abierto]);
 
   return (

@@ -2,6 +2,8 @@ name: NVDA
 on:
   push:
     branches: [main, nvda]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

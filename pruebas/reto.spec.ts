@@ -106,6 +106,10 @@ test('los errores se explican y el foco va al primero', async ({ page }) => {
   const nombre = area(page).getByRole('textbox', { name: 'Nombre' });
   await expect(nombre).toBeFocused();
   await expect(nombre).toHaveAccessibleDescription('Escribe a nombre de quién va.');
+  for (const c of [nombre, area(page).getByRole('combobox')]) {
+    await expect(c).toHaveAttribute('aria-required', 'true');
+    await expect(c).not.toHaveAttribute('required');
+  }
   await expect(area(page).getByRole('radiogroup')).toHaveAccessibleDescription('Elige un horario.');
   await nombre.fill('Ana');
   await area(page).getByRole('button', { name: 'Revisar pedido' }).focus();

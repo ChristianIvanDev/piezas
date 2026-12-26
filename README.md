@@ -1,6 +1,6 @@
 # Piezas
 
-Nueve componentes para React que también sirven a quien usa teclado o lector de pantalla. En español, sin dependencias: 4.3 KB comprimidos, más 2.5 KB de estilos.
+Nueve componentes para React que también sirven a quien usa teclado o lector de pantalla. En español, sin dependencias: 4.4 KB comprimidos, más 2.5 KB de estilos.
 
 [Haz el reto en la página](https://christianivandev.github.io/piezas/): pides un pastel dos veces sin tocar el ratón, en un formulario de los de siempre y en uno hecho con Piezas. Al lado aparece lo que diría un lector de pantalla.
 

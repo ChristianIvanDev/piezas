@@ -49,5 +49,7 @@ Todo esto pasaba las pruebas con teclado y las de axe:
 - **«Colima, sin seleccionar».** Se oía justo al pararse en la opción. `aria-selected` marcaba la elegida antes; ahora marca la actual, como pide la guía ARIA.
 - **Un botón que solo decía «no disponible».** Ahora dice «Trabajando», desde una región fuera del botón.
 - **Un aviso que se perdía.** Si llegaba junto con el cierre de un diálogo, NVDA leía el cambio de foco y se lo saltaba. Ahora espera 0.4 segundos.
-- **Un menú cerrado que se oía «expandido».** Pasaba a veces en Firefox: el foco volvía al botón antes de cambiar el estado.
+- **Un menú cerrado que se oía «expandido».** Pasaba a veces en Firefox, que avisa del foco antes que del estado. Al pulsar Esc, primero cambia el estado y 80 milisegundos después vuelve el foco.
 - **Un diálogo «cliqueable».** Era por escuchar los clics del fondo en el propio diálogo. Ahora se escuchan en el documento.
+
+En Firefox, NVDA a veces se queda con el primer Esc para salir de su modo foco. La tecla no llega a la página, así que hay que pulsarla otra vez.

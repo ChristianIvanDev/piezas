@@ -23,6 +23,7 @@ test.describe('Combo', () => {
     const activa = await c.getAttribute('aria-activedescendant');
     await expect(page.locator(`[id="${activa}"]`)).toHaveText('Mérida');
     await expect(c).toBeFocused();
+    await expect(page.getByRole('option', { selected: true })).toHaveText('Mérida');
     await page.keyboard.press('Enter');
     await expect(c).toHaveValue('Mérida');
     await expect(c).toHaveAttribute('aria-expanded', 'false');
@@ -141,10 +142,14 @@ test('Dialogo: encierra el foco, cierra con Esc y lo regresa', async ({ page, br
   await d.getByRole('button', { name: 'Cerrar' }).click();
   await expect(d).toBeHidden();
   await b.click();
-  // Empezar adentro y soltar afuera no cierra; un clic completo afuera, sí.
+  // Empezar o soltar adentro no cierra; un clic completo afuera, sí.
   await d.getByRole('heading').hover();
   await page.mouse.down();
   await page.mouse.move(5, 5);
+  await page.mouse.up();
+  await expect(d).toBeVisible();
+  await page.mouse.down();
+  await d.getByRole('heading').hover();
   await page.mouse.up();
   await expect(d).toBeVisible();
   await page.mouse.click(5, 5);
