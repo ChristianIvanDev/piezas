@@ -1,0 +1,41 @@
+{
+  "name": "piezas",
+  "version": "0.1.0",
+  "description": "Nueve componentes accesibles para React, en español y sin dependencias.",
+  "license": "MIT",
+  "author": "Christian Ivan Espinoza Gaytan",
+  "homepage": "https://christianivandev.github.io/piezas/",
+  "repository": { "type": "git", "url": "git+https://github.com/ChristianIvanDev/piezas.git" },
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./estilo.css": "./dist/estilo.css"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "dev": "vite pagina",
+    "build": "tsc -p tsconfig.lib.json && node -e \"fs.copyFileSync('src/estilo.css','dist/estilo.css')\"",
+    "prepare": "npm run build",
+    "pagina": "tsc && vite build pagina",
+    "test": "vitest run",
+    "navegador": "playwright test"
+  },
+  "peerDependencies": { "react": ">=19", "react-dom": ">=19" },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.2.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "dom-accessibility-api": "^0.7.0",
+    "http-server": "^14.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
