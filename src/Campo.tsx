@@ -17,12 +17,13 @@ export function Notas({ id, ayuda, error }: { id: string; ayuda?: ReactNode; err
   );
 }
 
-export function Campo({ etiqueta, ayuda, error, className, ...resto }: PropsCampo) {
+export function Campo({ etiqueta, ayuda, error, className, required, ...resto }: PropsCampo) {
   const id = useId();
+  // Con `required`, Firefox dice «entrada inválida» en un campo que nadie ha tocado. `aria-required` solo dice que es obligatorio.
   return (
     <div className={clases('pz-campo', className)}>
       <label htmlFor={id} className="pz-etiqueta">{etiqueta}</label>
-      <input {...resto} id={id} className="pz-entrada" aria-invalid={!!error} aria-describedby={ids(!!ayuda && `${id}-a`, !!error && `${id}-e`)} />
+      <input {...resto} id={id} className="pz-entrada" aria-required={required} aria-invalid={!!error} aria-describedby={ids(!!ayuda && `${id}-a`, !!error && `${id}-e`)} />
       <Notas id={id} ayuda={ayuda} error={error} />
     </div>
   );

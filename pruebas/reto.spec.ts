@@ -92,7 +92,8 @@ test('no deja usar el ratón ni el dedo', async ({ page }) => {
   await vela.click();
   await expect(vela).not.toBeChecked();
   await page.waitForTimeout(700);
-  // Así llega Espacio desde NVDA: un clic con detail 1 y sin puntero.
+  // Así llega Espacio desde NVDA en Chrome: un toque completo, pero sin aparato.
+  await vela.dispatchEvent('pointerdown', { pointerId: -1, pointerType: '' });
   await vela.dispatchEvent('mousedown', { detail: 1 });
   await vela.dispatchEvent('click', { detail: 1 });
   await expect(vela).toBeChecked();

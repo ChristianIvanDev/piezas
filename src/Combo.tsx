@@ -74,7 +74,7 @@ export function Combo({ etiqueta, opciones, valor, alCambiar, ayuda, error, requ
           role="combobox"
           autoComplete="off"
           spellCheck={false}
-          required={required}
+          aria-required={required}
           aria-autocomplete="list"
           aria-expanded={abierto && visibles.length > 0}
           aria-controls={abierto && visibles.length ? `${id}-l` : undefined}

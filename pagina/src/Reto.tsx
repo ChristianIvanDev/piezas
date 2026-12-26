@@ -48,7 +48,7 @@ export function Reto() {
   const [libre, setLibre] = useState(false);
   const sinRaton = (e: SyntheticEvent<HTMLElement, MouseEvent>) => {
     if (libre) return;
-    if (e.type === 'pointerdown') {
+    if (e.nativeEvent instanceof PointerEvent && e.type === 'pointerdown' && e.nativeEvent.pointerId >= 0 && e.nativeEvent.pointerType) {
       puntero.current = true;
       const soltar = () => setTimeout(() => { puntero.current = false; }, 500);
       addEventListener('pointerup', soltar, { once: true });

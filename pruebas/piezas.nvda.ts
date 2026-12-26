@@ -36,6 +36,8 @@ const pieza = (page: Page, n: string) => page.getByRole('article', { name: n, ex
 
 test('el pedido se termina con NVDA', async ({ page, nvda }) => {
   await abrir(page);
+  page.on('console', (m) => { if (m.text().startsWith('EV')) console.log(m.text()); });
+  await page.evaluate(() => { for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) addEventListener(t, (e) => { const p = e as PointerEvent; console.log('EV', t, p.pointerId, `«${p.pointerType}»`, p.detail, p.isTrusted, p.screenX, p.clientX); }, true); });
   await nvda.navigateToWebContent();
   const { teclas, escribir } = oido(page, nvda);
   await page.getByRole('button', { name: 'Con Piezas', exact: true }).click();
