@@ -52,8 +52,7 @@ h1 { font-size: clamp(2.3rem, 6vw, 4.3rem); font-weight: 800; letter-spacing: -0
 .area__telon { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; color: #d8d3c4; text-align: center; font-size: 1.2rem; }
 .nuevo, .viejo { display: grid; gap: 20px; justify-items: start; }
 .nuevo .pz-campo { width: 100%; }
-.reto__libre { margin-top: 8px; }
-.reto__libre button { min-height: 44px; font: inherit; font-weight: 700; color: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.reto__clics { margin-top: 8px; }
 .reto__estado { min-height: 1.6em; margin-top: 14px; font-weight: 700; font-size: 1.2rem; }
 .reto__teclas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 8px; }
 .reto__teclas > [role='group'] { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -107,7 +106,7 @@ footer { padding: 24px 0 90px; border-top: 2px solid var(--borde); color: var(--
   .reto__cuerpo { grid-template-columns: 1fr; gap: 20px; }
   .reto__izq { display: contents; }
   .reto__cuerpo > *, .reto__izq > * { order: 3; margin: 0; }
-  .reto__izq > .pasos, .reto__izq > .area, .reto__izq > .reto__estado, .reto__izq > .reto__libre { order: 1; }
+  .reto__izq > .pasos, .reto__izq > .area, .reto__izq > .reto__estado, .reto__izq > .reto__clics { order: 1; }
   .oido { position: static; order: 2; height: 290px; padding: 16px 18px; }
   .oido h3 { font-size: 1.12rem; }
 }

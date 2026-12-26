@@ -38,4 +38,14 @@ En un teléfono no hay Tab. Las teclas en pantalla mueven el foco y mandan los m
 
 ## Un lector aproximado
 
-Un navegador no deja oír lo que dice NVDA o VoiceOver. La página arma cada frase con los mismos datos que ellos reciben: papel, nombre, estado y descripción. El nombre lo calcula `dom-accessibility-api`, que sigue la especificación del W3C.
+Un navegador no deja oír lo que dice NVDA o VoiceOver. La página arma cada frase con los mismos datos que ellos reciben: papel, nombre, estado y descripción. El nombre lo calcula `dom-accessibility-api`, que sigue la especificación del W3C. Las palabras son las de NVDA en español.
+
+## Lo que encontró NVDA
+
+Todo esto pasaba las pruebas con teclado y las de axe:
+
+- **El reto no se podía terminar.** NVDA convierte Enter y Espacio en clics; en Chrome mueve el ratón de verdad. La página bloqueaba los clics para obligar a usar el teclado, así que bloqueaba también a NVDA. Ahora se permiten y solo se recuerda la regla.
+- **Campos inválidos antes de tiempo.** Con `required`, Firefox los da por inválidos aunque nadie los haya tocado. Se usa `aria-required`.
+- **«Colima, sin seleccionar».** Se oía justo al pararse en la opción. `aria-selected` marcaba la elegida antes; ahora marca la actual, como pide la guía ARIA.
+- **Un botón que solo decía «no disponible».** Ahora dice «Trabajando», desde una región fuera del botón.
+- **Un diálogo «cliqueable».** Era por escuchar los clics del fondo en el propio diálogo. Ahora se escuchan en el documento.

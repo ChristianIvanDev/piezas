@@ -49,11 +49,12 @@ Los colores son variables de CSS que empiezan con `--pz-`. Trae modo oscuro, res
 
 ## Límites
 
-- No se han probado con personas ni con NVDA, JAWS, VoiceOver o TalkBack. Las pruebas usan teclado, revisan los datos que leen esos programas y pasan axe, que solo encuentra una parte de los problemas.
+- No se han probado con personas ni con JAWS, VoiceOver o TalkBack. Con NVDA hay pruebas automáticas, que revisan frases concretas y no toda la experiencia.
 - Usarlas no garantiza que tu sitio cumpla WCAG.
 - El alto contraste no tiene prueba automática.
 - Los textos internos («Cerrar», «3 opciones») solo están en español, y las listas no están hechas para miles de opciones.
 - Con un diálogo abierto, los avisos no se pueden tocar hasta cerrarlo.
+- `required` solo anuncia que el campo es obligatorio. Revisarlo le toca a tu código, con `error`.
 - El lector de la página es una aproximación. No forma parte del paquete.
 
 ## Pruebas
@@ -66,5 +67,7 @@ npx playwright install && npm run navegador
 ```
 
 Corren en Chrome, Firefox, Safari (WebKit) y un iPhone simulado.
+
+Cada cambio también se prueba en GitHub con [NVDA](pruebas/piezas.nvda.ts), un lector de pantalla para Windows: hace el pedido completo, usa las nueve piezas y compara lo que dice. `npm run nvda` hace lo mismo en tu computadora, pero toma el teclado y la voz mientras corre.
 
 Licencia MIT.

@@ -25,7 +25,7 @@ export function Pagina() {
 import { Avisos, Combo } from 'piezas';
 import 'piezas/estilo.css';`}</code></pre>
           <p>No tienen dependencias y necesitan React 19. Los colores se cambian con variables de CSS. En el <a href={REPO}>código en GitHub</a> están las pruebas y las decisiones.</p>
-          <p><strong>Lo que falta:</strong> se probaron en navegadores reales, con teclado y con una revisión automática. Todavía no con personas ni con lectores como NVDA o VoiceOver, y eso no lo sustituye ninguna prueba.</p>
+          <p><strong>Lo que falta:</strong> se prueban con teclado y con NVDA, un lector de pantalla para Windows, en Chrome y Firefox. Todavía no con VoiceOver ni TalkBack, ni con personas que los usan todos los días, y eso no lo sustituye ninguna prueba.</p>
         </section>
       </main>
       <footer className="ancho"><p>Hecho por <a href="https://christianivandev.github.io/">Christian Espinoza</a>. El pastel y los pedidos son inventados; nada de lo que escribes sale de tu navegador. <button type="button" className="enlace" onClick={abrirDescargo}>Descargo de responsabilidad</button></p></footer>

@@ -49,7 +49,7 @@ test('con teclado de verdad: el de siempre se atora y el de Piezas se termina', 
   await k.press('Enter');
   await expect(page.getByRole('dialog', { name: '¿Confirmas tu pedido?' })).toContainText('Ana, para Colima, por la tarde, con vela');
   await k.press('Enter');
-  await expect(page.getByText('¡Pedido hecho!')).toBeVisible();
+  await expect(page.getByText('¡Pedido hecho! Cinco de cinco, sin tocar el ratón.')).toBeVisible();
   await expect(frases(page).filter({ hasText: 'Pedido confirmado' })).toHaveCount(1);
   await expect(area(page).getByRole('button', { name: 'Revisar pedido' })).toBeFocused();
   expect(fallas).toEqual([]);
@@ -82,25 +82,20 @@ test('con las teclas en pantalla se llega igual', async ({ page }) => {
   await expect(page.getByText('Llevas 4 de 5.')).toBeVisible();
 });
 
-test('no deja usar el ratón ni el dedo', async ({ page }) => {
+test('los clics no se bloquean, pero se recuerda que el reto es con teclado', async ({ page }) => {
   await abrir(page);
-  await area(page).getByText('Ciudad').click();
-  await expect(page.locator('.viejo__opciones')).toHaveCount(0);
-  await expect(page.getByText('Aquí no se vale tocar ni hacer clic.')).toBeVisible();
+  const recuerda = page.getByText('El reto es con el teclado');
   await page.getByRole('button', { name: 'Con Piezas', exact: true }).click();
   const vela = area(page).getByRole('switch');
-  await vela.click();
-  await expect(vela).not.toBeChecked();
-  await page.waitForTimeout(700);
-  // Así llega Espacio desde NVDA en Chrome: un toque completo, pero sin aparato.
-  await vela.dispatchEvent('pointerdown', { pointerId: -1, pointerType: '' });
-  await vela.dispatchEvent('mousedown', { detail: 1 });
-  await vela.dispatchEvent('click', { detail: 1 });
+  await vela.focus();
+  await page.keyboard.press('Space');
   await expect(vela).toBeChecked();
-  await vela.click();
-  await page.getByRole('button', { name: 'Permitir clics' }).click();
+  await expect(recuerda).toHaveCount(0);
   await vela.click();
   await expect(vela).not.toBeChecked();
+  await expect(recuerda).toBeVisible();
+  await page.getByRole('button', { name: 'Empezar de nuevo' }).click();
+  await expect(recuerda).toHaveCount(0);
 });
 
 test('los errores se explican y el foco va al primero', async ({ page }) => {
