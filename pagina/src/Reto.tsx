@@ -43,9 +43,18 @@ export function Reto() {
   };
   useEffect(() => { if (vez) area.current!.focus(); }, [vez]);
 
-  // Un clic hecho con teclado llega con detail 0; los del ratón o el dedo, con 1 o más.
+  // Solo cuenta como ratón lo que empieza con un puntero de verdad. NVDA convierte Enter y Espacio en clics, y esos sí se valen.
+  const puntero = useRef(false);
+  const [libre, setLibre] = useState(false);
   const sinRaton = (e: SyntheticEvent<HTMLElement, MouseEvent>) => {
-    if (e.type === 'click' && e.nativeEvent.detail === 0) return;
+    if (libre) return;
+    if (e.type === 'pointerdown') {
+      puntero.current = true;
+      const soltar = () => setTimeout(() => { puntero.current = false; }, 500);
+      addEventListener('pointerup', soltar, { once: true });
+      addEventListener('pointercancel', soltar, { once: true });
+    }
+    if (!puntero.current) return;
     if ((e.target as Element).closest('dialog') && matchMedia('(pointer: coarse)').matches) return;
     e.preventDefault();
     e.stopPropagation();
@@ -83,8 +92,9 @@ export function Reto() {
             {oscuro && <p className="area__telon" aria-hidden="true">Pantalla apagada.<br />Guíate por lo que dice el lector.</p>}
           </div>
           <p className="reto__estado" role="status" data-completo={completo || undefined}>
-            {completo ? '¡Pedido hecho! Cinco de cinco, sin tocar el ratón.' : aviso || `Llevas ${hechos} de ${PASOS.length}.`}
+            {completo ? libre ? '¡Pedido hecho! Cinco de cinco.' : '¡Pedido hecho! Cinco de cinco, sin tocar el ratón.' : aviso || `Llevas ${hechos} de ${PASOS.length}.`}
           </p>
+          {aviso && !libre && <p className="reto__libre">¿Usas un lector de pantalla y no te deja? <button type="button" onClick={() => { setLibre(true); setAviso(''); area.current!.focus(); }}>Permitir clics</button></p>}
           <div className="reto__teclas">
             <div role="group" aria-label="Teclas en pantalla">
               {/* Sin robar el foco: lo tiene el formulario. */}

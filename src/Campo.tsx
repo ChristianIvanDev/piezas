@@ -22,7 +22,7 @@ export function Campo({ etiqueta, ayuda, error, className, ...resto }: PropsCamp
   return (
     <div className={clases('pz-campo', className)}>
       <label htmlFor={id} className="pz-etiqueta">{etiqueta}</label>
-      <input {...resto} id={id} className="pz-entrada" aria-invalid={error ? true : undefined} aria-describedby={ids(!!ayuda && `${id}-a`, !!error && `${id}-e`)} />
+      <input {...resto} id={id} className="pz-entrada" aria-invalid={!!error} aria-describedby={ids(!!ayuda && `${id}-a`, !!error && `${id}-e`)} />
       <Notas id={id} ayuda={ayuda} error={error} />
     </div>
   );

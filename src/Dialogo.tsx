@@ -1,5 +1,5 @@
 'use client';
-import { useId, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 
 export interface PropsDialogo {
   abierto: boolean;
@@ -13,13 +13,26 @@ export interface PropsDialogo {
 /** Usa `<dialog>`: el navegador encierra el foco, apaga lo de atrás y devuelve el foco al cerrar. */
 export function Dialogo({ abierto, alCerrar, titulo, children, acciones }: PropsDialogo) {
   const ref = useRef<HTMLDialogElement>(null);
-  const afuera = useRef(false);
   const id = useId();
 
   useLayoutEffect(() => {
     const d = ref.current!;
     if (abierto && !d.open) d.showModal();
     if (!abierto && d.open) d.close();
+  }, [abierto]);
+
+  // Se escucha desde el documento: con un `onClick` en el diálogo, NVDA lo anuncia como «cliqueable».
+  const cerrar = useRef(alCerrar);
+  useLayoutEffect(() => { cerrar.current = alCerrar; });
+  useEffect(() => {
+    if (!abierto) return;
+    let afuera = false;
+    const baja = (e: PointerEvent) => { afuera = e.target === ref.current; };
+    // Seleccionar texto y soltar fuera no debe cerrar: el clic tiene que empezar y acabar en el fondo.
+    const clic = (e: MouseEvent) => { if (afuera && e.target === ref.current) cerrar.current(); };
+    document.addEventListener('pointerdown', baja);
+    document.addEventListener('click', clic);
+    return () => { document.removeEventListener('pointerdown', baja); document.removeEventListener('click', clic); };
   }, [abierto]);
 
   return (
@@ -29,9 +42,6 @@ export function Dialogo({ abierto, alCerrar, titulo, children, acciones }: Props
       aria-labelledby={id}
       onCancel={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); alCerrar(); } }}
       onClose={(e) => { if (e.target === e.currentTarget && abierto) alCerrar(); }}
-      onPointerDown={(e) => { afuera.current = e.target === e.currentTarget; }}
-      // Seleccionar texto y soltar fuera no debe cerrar: el clic tiene que empezar y acabar en el fondo.
-      onClick={(e) => { if (afuera.current && e.target === e.currentTarget) alCerrar(); }}
     >
       <div className="pz-dialogo__caja">
         <h2 id={id}>{titulo}</h2>

@@ -79,7 +79,7 @@ export function Combo({ etiqueta, opciones, valor, alCambiar, ayuda, error, requ
           aria-expanded={abierto && visibles.length > 0}
           aria-controls={abierto && visibles.length ? `${id}-l` : undefined}
           aria-activedescendant={abierto && actual >= 0 ? `${id}-${actual}` : undefined}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={!!error}
           aria-describedby={ids(!!ayuda && `${id}-a`, !!error && `${id}-e`)}
           value={texto ?? valor}
           onChange={(e) => { setTexto(e.target.value); abrir(-1); }}
@@ -94,7 +94,8 @@ export function Combo({ etiqueta, opciones, valor, alCambiar, ayuda, error, requ
                 key={o}
                 id={`${id}-${i}`}
                 role="option"
-                aria-selected={o === valor}
+                aria-selected={i === actual}
+                data-elegida={o === valor || undefined}
                 data-actual={i === actual || undefined}
                 className="pz-fila"
                 onPointerDown={(e) => e.preventDefault()} // El foco se queda en el campo.

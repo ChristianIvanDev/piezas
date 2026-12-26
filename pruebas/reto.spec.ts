@@ -37,7 +37,7 @@ test('con teclado de verdad: el de siempre se atora y el de Piezas se termina', 
   await k.press(Tab);
   await k.type('col');
   await k.press('ArrowDown');
-  await expect(frases(page).last()).toHaveText('Colima, opción, 1 de 1');
+  await expect(frases(page).last()).toHaveText('Colima, 1 de 1');
   await k.press('Enter');
   await k.press(Tab);
   await expect(frases(page).last()).toHaveText('Mañana, botón de opción, sin marcar, 1 de 3');
@@ -88,8 +88,18 @@ test('no deja usar el ratón ni el dedo', async ({ page }) => {
   await expect(page.locator('.viejo__opciones')).toHaveCount(0);
   await expect(page.getByText('Aquí no se vale tocar ni hacer clic.')).toBeVisible();
   await page.getByRole('button', { name: 'Con Piezas', exact: true }).click();
-  await area(page).getByRole('switch').click();
-  await expect(area(page).getByRole('switch')).not.toBeChecked();
+  const vela = area(page).getByRole('switch');
+  await vela.click();
+  await expect(vela).not.toBeChecked();
+  await page.waitForTimeout(700);
+  // Así llega Espacio desde NVDA: un clic con detail 1 y sin puntero.
+  await vela.dispatchEvent('mousedown', { detail: 1 });
+  await vela.dispatchEvent('click', { detail: 1 });
+  await expect(vela).toBeChecked();
+  await vela.click();
+  await page.getByRole('button', { name: 'Permitir clics' }).click();
+  await vela.click();
+  await expect(vela).not.toBeChecked();
 });
 
 test('los errores se explican y el foco va al primero', async ({ page }) => {
