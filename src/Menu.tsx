@@ -23,7 +23,12 @@ export function Menu({ children, acciones }: PropsMenu) {
   }, [abierto]);
 
   const abrir = (i: number) => { setActual(i); setAbierto(true); };
-  const cerrar = () => { setAbierto(false); boton.current?.focus(); };
+  const cerrar = () => {
+    setAbierto(false);
+    // React lo cambiaría después de mover el foco, y NVDA alcanza a leer «expandido».
+    boton.current?.setAttribute('aria-expanded', 'false');
+    boton.current?.focus();
+  };
   const elegir = (a: AccionMenu) => {
     if (a.disabled) return;
     // Primero el foco vuelve al botón: si la acción abre un diálogo, al cerrarlo habrá a dónde regresar.

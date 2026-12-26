@@ -48,4 +48,6 @@ Todo esto pasaba las pruebas con teclado y las de axe:
 - **Campos inválidos antes de tiempo.** Con `required`, Firefox los da por inválidos aunque nadie los haya tocado. Se usa `aria-required`.
 - **«Colima, sin seleccionar».** Se oía justo al pararse en la opción. `aria-selected` marcaba la elegida antes; ahora marca la actual, como pide la guía ARIA.
 - **Un botón que solo decía «no disponible».** Ahora dice «Trabajando», desde una región fuera del botón.
+- **Un aviso que se perdía.** Si llegaba junto con el cierre de un diálogo, NVDA leía el cambio de foco y se lo saltaba. Ahora espera 0.4 segundos.
+- **Un menú cerrado que se oía «expandido».** Pasaba a veces en Firefox: el foco volvía al botón antes de cambiar el estado.
 - **Un diálogo «cliqueable».** Era por escuchar los clics del fondo en el propio diálogo. Ahora se escuchan en el documento.

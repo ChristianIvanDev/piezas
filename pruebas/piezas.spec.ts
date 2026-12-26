@@ -90,9 +90,11 @@ test.describe('Menu', () => {
     await page.keyboard.press('Home');
     await page.keyboard.press('c');
     await expect(m('Compartir')).toBeFocused();
+    await b.evaluate((e) => e.addEventListener('focus', () => { e.dataset.alEnfocar = e.ariaExpanded!; }, { once: true }));
     await page.keyboard.press('Escape');
     await expect(page.getByRole('menu')).toHaveCount(0);
     await expect(b).toBeFocused();
+    await expect(b).toHaveAttribute('data-al-enfocar', 'false');
     await page.keyboard.press('ArrowUp');
     await expect(m('Eliminar')).toBeFocused();
   });
