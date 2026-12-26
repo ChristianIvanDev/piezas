@@ -5,14 +5,24 @@
   "license": "MIT",
   "author": "Christian Ivan Espinoza Gaytan",
   "homepage": "https://christianivandev.github.io/piezas/",
-  "repository": { "type": "git", "url": "git+https://github.com/ChristianIvanDev/piezas.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChristianIvanDev/piezas.git"
+  },
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./estilo.css": "./dist/estilo.css"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "vite pagina",
     "build": "tsc -p tsconfig.lib.json && node -e \"fs.copyFileSync('src/estilo.css','dist/estilo.css')\"",
@@ -21,10 +31,15 @@
     "test": "vitest run",
     "navegador": "playwright test"
   },
-  "peerDependencies": { "react": ">=19", "react-dom": ">=19" },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.2.0",
+    "@guidepup/guidepup": "^0.41.1",
+    "@guidepup/playwright": "^0.22.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
