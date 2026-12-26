@@ -23,12 +23,7 @@ export function Menu({ children, acciones }: PropsMenu) {
   }, [abierto]);
 
   const abrir = (i: number) => { setActual(i); setAbierto(true); };
-  const cerrar = () => {
-    setAbierto(false);
-    // React lo cambiaría después de mover el foco, y NVDA alcanza a leer «expandido».
-    boton.current?.setAttribute('aria-expanded', 'false');
-    boton.current?.focus();
-  };
+  const cerrar = () => { setAbierto(false); boton.current?.focus(); };
   const elegir = (a: AccionMenu) => {
     if (a.disabled) return;
     // Primero el foco vuelve al botón: si la acción abre un diálogo, al cerrarlo habrá a dónde regresar.
@@ -42,7 +37,12 @@ export function Menu({ children, acciones }: PropsMenu) {
     else if (e.key === 'ArrowUp') setActual(vuelta(actual, -1, n));
     else if (e.key === 'Home') setActual(0);
     else if (e.key === 'End') setActual(n - 1);
-    else if (e.key === 'Escape') { e.stopPropagation(); cerrar(); }
+    else if (e.key === 'Escape') {
+      e.stopPropagation();
+      // Firefox avisa del foco antes que del estado, y NVDA leería «expandido». Primero cambia el estado y un instante después, el foco.
+      boton.current?.setAttribute('aria-expanded', 'false');
+      setTimeout(cerrar, 80);
+    }
     else if (e.key === 'Tab') { cerrar(); return; } // El foco vuelve al botón y de ahí el navegador sigue.
     else if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) {
       const s = escrito.current;

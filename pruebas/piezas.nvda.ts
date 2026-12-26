@@ -32,11 +32,13 @@ const oido = (page: Page, nvda: NVDAPlaywright) => {
     },
   };
 };
+/** La máquina de GitHub a veces no alcanza a poner el navegador al frente. */
+const entrar = (nvda: NVDAPlaywright) => nvda.navigateToWebContent().catch(() => nvda.navigateToWebContent());
 const pieza = (page: Page, n: string) => page.getByRole('article', { name: n, exact: true });
 
 test('el pedido se termina con NVDA', async ({ page, nvda }) => {
   await abrir(page);
-  await nvda.navigateToWebContent();
+  await entrar(nvda);
   const { teclas, escribir } = oido(page, nvda);
   await page.getByRole('button', { name: 'Con Piezas', exact: true }).click();
   const nombre = await teclas('Tab');
@@ -63,13 +65,18 @@ test('el pedido se termina con NVDA', async ({ page, nvda }) => {
 
 test('menú, diálogo y pestañas', async ({ page, nvda }) => {
   await abrir(page);
-  await nvda.navigateToWebContent();
+  await entrar(nvda);
   const { teclas, llegar } = oido(page, nvda);
   expect(await llegar(pieza(page, 'Menu').locator('.pz-menu'))).toMatch(/Acciones, botón.*contraído/);
   expect(await teclas('Enter')).toMatch(/Duplicar, 1 de 4/);
   expect(await teclas('ArrowDown')).toMatch(/Descargar, 2 de 4/);
   expect(await teclas('ArrowDown')).toMatch(/Compartir, no disponible, 3 de 4/);
   expect(await teclas('Escape')).toMatch(/Acciones, botón.*contraído/);
+  // En Firefox a veces se oía «expandido»: una sola vez no basta para saberlo.
+  for (let i = 0; i < 5; i++) {
+    await teclas('Enter');
+    expect(await teclas('Escape')).toMatch(/Acciones, botón.*contraído/);
+  }
   await llegar(pieza(page, 'Dialogo').getByRole('button'));
   expect(await teclas('Enter')).toMatch(/Eliminar el pedido 482\?, diálogo, No se puede deshacer.*Conservar/);
   expect(await teclas('Escape')).toMatch(/Eliminar pedido, botón/);
@@ -80,7 +87,7 @@ test('menú, diálogo y pestañas', async ({ page, nvda }) => {
 
 test('avisos, campo, interruptor y botón', async ({ page, nvda }) => {
   await abrir(page);
-  await nvda.navigateToWebContent();
+  await entrar(nvda);
   const { teclas, llegar } = oido(page, nvda);
   await llegar(pieza(page, 'Avisos').getByRole('button').first());
   expect(await teclas('Enter')).toMatch(/Cambios guardados/);
