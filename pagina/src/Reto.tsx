@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Boton, Interruptor } from '../../src/index.ts';
 import { ConPiezas, DeSiempre, VACIO, type Pedido } from './Formularios.tsx';
 import { escuchar } from './lector.ts';
@@ -21,7 +21,7 @@ export function Reto() {
   const [vez, setVez] = useState(0);
   const [oscuro, setOscuro] = useState(false);
   const [frases, setFrases] = useState<{ n: number; texto: string; nota?: boolean }[]>([]);
-  const [aviso, setAviso] = useState('');
+  const [clics, setClics] = useState(false);
   const area = useRef<HTMLDivElement>(null);
   const n = useRef(0);
 
@@ -38,19 +38,13 @@ export function Reto() {
     setCual(c);
     setPedidos((p) => ({ ...p, [c]: VACIO }));
     setFrases([]);
-    setAviso('');
+    setClics(false);
     setVez((v) => v + 1);
   };
   useEffect(() => { if (vez) area.current!.focus(); }, [vez]);
 
-  // Un clic hecho con teclado llega con detail 0; los del ratón o el dedo, con 1 o más.
-  const sinRaton = (e: SyntheticEvent<HTMLElement, MouseEvent>) => {
-    if (e.type === 'click' && e.nativeEvent.detail === 0) return;
-    if ((e.target as Element).closest('dialog') && matchMedia('(pointer: coarse)').matches) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.type === 'click') setAviso('Aquí no se vale tocar ni hacer clic. Usa Tab, las flechas, Enter y Espacio.');
-  };
+  // Los clics se avisan, pero no se bloquean: NVDA convierte Enter y Espacio en clics iguales a los del ratón.
+  const alClic = (e: MouseEvent) => { if (e.detail) setClics(true); };
 
   return (
     <section id="reto" className="reto" aria-labelledby="reto-t">
@@ -73,9 +67,7 @@ export function Reto() {
             role="group"
             aria-label={cual === 'siempre' ? 'Formulario de siempre' : 'Formulario con Piezas'}
             tabIndex={-1}
-            onPointerDownCapture={sinRaton}
-            onMouseDownCapture={sinRaton}
-            onClickCapture={sinRaton}
+            onClickCapture={alClic}
           >
             {cual === 'siempre'
               ? <DeSiempre key={vez} pedido={pedido} cambiar={(c) => setPedidos((p) => ({ ...p, siempre: { ...p.siempre, ...c } }))} />
@@ -83,8 +75,9 @@ export function Reto() {
             {oscuro && <p className="area__telon" aria-hidden="true">Pantalla apagada.<br />Guíate por lo que dice el lector.</p>}
           </div>
           <p className="reto__estado" role="status" data-completo={completo || undefined}>
-            {completo ? '¡Pedido hecho! Cinco de cinco, sin tocar el ratón.' : aviso || `Llevas ${hechos} de ${PASOS.length}.`}
+            {completo ? `¡Pedido hecho! Cinco de cinco${clics ? '' : ', sin tocar el ratón'}.` : `Llevas ${hechos} de ${PASOS.length}.`}
           </p>
+          {clics && !completo && <p className="reto__clics">El reto es con el teclado: Tab, las flechas, Enter y Espacio.</p>}
           <div className="reto__teclas">
             <div role="group" aria-label="Teclas en pantalla">
               {/* Sin robar el foco: lo tiene el formulario. */}

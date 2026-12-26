@@ -59,8 +59,8 @@
 .pz-nada { padding: 14px; }
 .pz-fila { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0.35em 0.8em; border: 0; border-radius: 8px; background: none; text-align: start; white-space: nowrap; }
 .pz-fila:focus, .pz-fila[data-actual] { background: var(--pz-fuerte); color: var(--pz-sobre-fuerte); outline: 2px solid transparent; }
-.pz-fila[aria-selected='true'] { font-weight: 700; }
-.pz-fila[aria-selected='true']::after { content: '✓' / ''; margin-left: auto; padding-left: 1em; }
+.pz-fila[data-elegida] { font-weight: 700; }
+.pz-fila[data-elegida]::after { content: '✓' / ''; margin-left: auto; padding-left: 1em; }
 .pz-fila--peligro { color: var(--pz-error); }
 .pz-fila--peligro:focus { background: var(--pz-error); color: var(--pz-sobre-error); }
 .pz-fila[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }

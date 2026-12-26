@@ -48,7 +48,8 @@ export function Avisos({ children }: { children: ReactNode }) {
     setAvisos((a) => [...a.slice(-3), { ...opciones, id, texto }]);
     // Un espacio invisible distingue dos avisos iguales seguidos; sin él, el segundo no se lee.
     const voz = texto + (id % 2 ? '' : '\u00a0');
-    setDicho((d) => (opciones?.tipo === 'error' ? { ...d, alert: voz } : { ...d, status: voz }));
+    // Con una pausa: si el aviso llega junto con el cierre de un diálogo, NVDA lee el cambio de foco y se lo salta.
+    setTimeout(() => setDicho((d) => (opciones?.tipo === 'error' ? { ...d, alert: voz } : { ...d, status: voz })), 400);
   }, []);
 
   const quitar = useCallback((id: number) => {

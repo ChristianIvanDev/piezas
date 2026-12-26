@@ -37,7 +37,7 @@ test('con teclado de verdad: el de siempre se atora y el de Piezas se termina', 
   await k.press(Tab);
   await k.type('col');
   await k.press('ArrowDown');
-  await expect(frases(page).last()).toHaveText('Colima, opción, 1 de 1');
+  await expect(frases(page).last()).toHaveText('Colima, 1 de 1');
   await k.press('Enter');
   await k.press(Tab);
   await expect(frases(page).last()).toHaveText('Mañana, botón de opción, sin marcar, 1 de 3');
@@ -49,7 +49,7 @@ test('con teclado de verdad: el de siempre se atora y el de Piezas se termina', 
   await k.press('Enter');
   await expect(page.getByRole('dialog', { name: '¿Confirmas tu pedido?' })).toContainText('Ana, para Colima, por la tarde, con vela');
   await k.press('Enter');
-  await expect(page.getByText('¡Pedido hecho!')).toBeVisible();
+  await expect(page.getByText('¡Pedido hecho! Cinco de cinco, sin tocar el ratón.')).toBeVisible();
   await expect(frases(page).filter({ hasText: 'Pedido confirmado' })).toHaveCount(1);
   await expect(area(page).getByRole('button', { name: 'Revisar pedido' })).toBeFocused();
   expect(fallas).toEqual([]);
@@ -82,14 +82,20 @@ test('con las teclas en pantalla se llega igual', async ({ page }) => {
   await expect(page.getByText('Llevas 4 de 5.')).toBeVisible();
 });
 
-test('no deja usar el ratón ni el dedo', async ({ page }) => {
+test('los clics no se bloquean, pero se recuerda que el reto es con teclado', async ({ page }) => {
   await abrir(page);
-  await area(page).getByText('Ciudad').click();
-  await expect(page.locator('.viejo__opciones')).toHaveCount(0);
-  await expect(page.getByText('Aquí no se vale tocar ni hacer clic.')).toBeVisible();
+  const recuerda = page.getByText('El reto es con el teclado');
   await page.getByRole('button', { name: 'Con Piezas', exact: true }).click();
-  await area(page).getByRole('switch').click();
-  await expect(area(page).getByRole('switch')).not.toBeChecked();
+  const vela = area(page).getByRole('switch');
+  await vela.focus();
+  await page.keyboard.press('Space');
+  await expect(vela).toBeChecked();
+  await expect(recuerda).toHaveCount(0);
+  await vela.click();
+  await expect(vela).not.toBeChecked();
+  await expect(recuerda).toBeVisible();
+  await page.getByRole('button', { name: 'Empezar de nuevo' }).click();
+  await expect(recuerda).toHaveCount(0);
 });
 
 test('los errores se explican y el foco va al primero', async ({ page }) => {
@@ -100,6 +106,10 @@ test('los errores se explican y el foco va al primero', async ({ page }) => {
   const nombre = area(page).getByRole('textbox', { name: 'Nombre' });
   await expect(nombre).toBeFocused();
   await expect(nombre).toHaveAccessibleDescription('Escribe a nombre de quién va.');
+  for (const c of [nombre, area(page).getByRole('combobox')]) {
+    await expect(c).toHaveAttribute('aria-required', 'true');
+    await expect(c).not.toHaveAttribute('required');
+  }
   await expect(area(page).getByRole('radiogroup')).toHaveAccessibleDescription('Elige un horario.');
   await nombre.fill('Ana');
   await area(page).getByRole('button', { name: 'Revisar pedido' }).focus();

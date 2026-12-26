@@ -1,0 +1,26 @@
+name: NVDA
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nvda:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        navegador: [chrome, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts
+      - run: npm run pagina
+      - run: npx -y @guidepup/setup@0.30.0 setup --ci
+      - run: npx -y @guidepup/setup@0.30.0 install nvda
+      - run: npx playwright install ${{ matrix.navegador == 'chrome' && 'chromium' || 'firefox' }}
+      - run: npx playwright test -c nvda.config.ts --project ${{ matrix.navegador }}

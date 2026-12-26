@@ -23,12 +23,13 @@ test.describe('Combo', () => {
     const activa = await c.getAttribute('aria-activedescendant');
     await expect(page.locator(`[id="${activa}"]`)).toHaveText('Mérida');
     await expect(c).toBeFocused();
+    await expect(page.getByRole('option', { selected: true })).toHaveText('Mérida');
     await page.keyboard.press('Enter');
     await expect(c).toHaveValue('Mérida');
     await expect(c).toHaveAttribute('aria-expanded', 'false');
     await page.keyboard.press('ArrowDown');
     await expect(page.getByRole('option', { selected: true })).toHaveText('Mérida');
-    await expect(page.locator('[data-actual]')).toHaveText('Mérida');
+    await expect(page.locator('[data-elegida]')).toHaveText('Mérida');
   });
   test('las flechas dan la vuelta y Alt abre sin elegir', async ({ page }) => {
     const c = pieza(page, 'Combo').getByRole('combobox');
@@ -90,9 +91,11 @@ test.describe('Menu', () => {
     await page.keyboard.press('Home');
     await page.keyboard.press('c');
     await expect(m('Compartir')).toBeFocused();
+    await b.evaluate((e) => e.addEventListener('focus', () => { e.dataset.alEnfocar = e.ariaExpanded!; }, { once: true }));
     await page.keyboard.press('Escape');
     await expect(page.getByRole('menu')).toHaveCount(0);
     await expect(b).toBeFocused();
+    await expect(b).toHaveAttribute('data-al-enfocar', 'false');
     await page.keyboard.press('ArrowUp');
     await expect(m('Eliminar')).toBeFocused();
   });
@@ -139,10 +142,14 @@ test('Dialogo: encierra el foco, cierra con Esc y lo regresa', async ({ page, br
   await d.getByRole('button', { name: 'Cerrar' }).click();
   await expect(d).toBeHidden();
   await b.click();
-  // Empezar adentro y soltar afuera no cierra; un clic completo afuera, sí.
+  // Empezar o soltar adentro no cierra; un clic completo afuera, sí.
   await d.getByRole('heading').hover();
   await page.mouse.down();
   await page.mouse.move(5, 5);
+  await page.mouse.up();
+  await expect(d).toBeVisible();
+  await page.mouse.down();
+  await d.getByRole('heading').hover();
   await page.mouse.up();
   await expect(d).toBeVisible();
   await page.mouse.click(5, 5);
@@ -208,7 +215,7 @@ test('Opciones, Campo e Interruptor dicen su estado', async ({ page }) => {
   await expect(c).toHaveAttribute('aria-invalid', 'true');
   await expect(c).toHaveAccessibleDescription('Solo para avisarte de tu pedido. Falta lo que va después de la arroba.');
   await c.fill('ana@example.com');
-  await expect(c).not.toHaveAttribute('aria-invalid');
+  await expect(c).toHaveAttribute('aria-invalid', 'false');
   await expect(c).toHaveAccessibleDescription('Solo para avisarte de tu pedido.');
   const i = pieza(page, 'Interruptor').getByRole('switch', { name: 'Recibir avisos' });
   await expect(i).toBeChecked();
@@ -225,12 +232,15 @@ test('Boton: mientras trabaja conserva el foco y no repite', async ({ page }) =>
   await b.focus();
   await page.keyboard.press('Enter');
   await expect(b).toHaveAttribute('aria-disabled', 'true');
-  await expect(b).toHaveAccessibleName('Guardar trabajando');
+  await expect(b).toHaveAccessibleName('Guardar');
   await expect(b).toBeFocused();
   await page.clock.runFor(2000);
   await page.keyboard.press('Enter');
+  const estado = pieza(page, 'Boton').getByRole('status');
+  await expect(estado).toHaveText('Trabajando');
   await page.clock.runFor(600);
-  await expect(b).toHaveAccessibleName('Guardar');
+  await expect(estado).toHaveText('');
+  await expect(b).not.toHaveAttribute('aria-disabled', 'true');
   await expect(b).toBeFocused();
   await page.clock.runFor(2500);
   await page.waitForTimeout(300); // Tiempo real para que un segundo aviso alcance a dibujarse.

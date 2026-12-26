@@ -19,12 +19,15 @@
     "prepare": "npm run build",
     "pagina": "tsc && vite build pagina",
     "test": "vitest run",
-    "navegador": "playwright test"
+    "navegador": "playwright test",
+    "nvda": "playwright test -c nvda.config.ts"
   },
   "peerDependencies": { "react": ">=19", "react-dom": ">=19" },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.2.0",
+    "@guidepup/guidepup": "^0.41.1",
+    "@guidepup/playwright": "^0.22.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",

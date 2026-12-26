@@ -1,9 +1,9 @@
 import { computeAccessibleDescription, computeAccessibleName } from 'dom-accessibility-api';
 
-/** Lo que diría, más o menos, un lector de pantalla. Usa los mismos datos: papel, nombre, estado y descripción. */
+/** Lo que diría, más o menos, un lector de pantalla. Usa los mismos datos: papel, nombre, estado y descripción. Las palabras son las de NVDA. */
 const PAPEL: Record<string, string> = {
-  button: 'botón', textbox: 'edición', combobox: 'cuadro combinado', switch: 'interruptor', radio: 'botón de opción', menuitem: 'elemento de menú', option: 'opción', tab: 'pestaña', link: 'enlace',
-  dialog: 'diálogo', menu: 'menú', radiogroup: 'grupo', tablist: 'pestañas', tabpanel: 'panel', region: 'región',
+  button: 'botón', textbox: 'edición', combobox: 'cuadro combinado', switch: 'conmutador', radio: 'botón de opción', tab: 'pestaña', link: 'enlace',
+  dialog: 'diálogo', menu: 'menú', radiogroup: 'agrupación', tablist: 'pestañas', tabpanel: 'página de propiedades', region: 'región',
 };
 const papel = (el: Element): string => {
   const r = el.getAttribute('role');
@@ -25,9 +25,9 @@ export function estado(el: Element): string[] {
   if (a('role') === 'switch') s.push(a('aria-checked') === 'true' ? 'activado' : 'desactivado');
   if (el instanceof HTMLInputElement && el.type === 'radio') s.push(el.checked ? 'marcado' : 'sin marcar');
   if (a('aria-expanded')) s.push(a('aria-expanded') === 'true' ? 'expandido' : 'contraído');
-  if (a('aria-selected') === 'true') s.push('seleccionado');
+  if (a('role') === 'tab' && a('aria-selected') === 'true') s.push('seleccionado');
   if (a('aria-disabled') === 'true') s.push('no disponible');
-  if (a('aria-invalid') === 'true') s.push('entrada no válida');
+  if (a('aria-invalid') === 'true') s.push('entrada inválida');
   return s;
 }
 

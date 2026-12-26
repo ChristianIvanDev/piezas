@@ -16,6 +16,6 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["src", "pagina", "pruebas", "playwright.config.ts"],
+  "include": ["src", "pagina", "pruebas", "playwright.config.ts", "nvda.config.ts"],
   "exclude": ["pagina/dist"]
 }
