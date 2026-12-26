@@ -36,7 +36,7 @@ const oido = (page: Page, nvda: NVDAPlaywright) => {
 const entrar = (nvda: NVDAPlaywright) => nvda.navigateToWebContent().catch(() => nvda.navigateToWebContent());
 const pieza = (page: Page, n: string) => page.getByRole('article', { name: n, exact: true });
 
-test.skip('el pedido se termina con NVDA', async ({ page, nvda }) => {
+test('el pedido se termina con NVDA', async ({ page, nvda }) => {
   await abrir(page);
   await entrar(nvda);
   const { teclas, escribir } = oido(page, nvda);
@@ -71,14 +71,16 @@ test('menú, diálogo y pestañas', async ({ page, nvda }) => {
   expect(await teclas('Enter')).toMatch(/Duplicar, 1 de 4/);
   expect(await teclas('ArrowDown')).toMatch(/Descargar, 2 de 4/);
   expect(await teclas('ArrowDown')).toMatch(/Compartir, no disponible, 3 de 4/);
-  expect(await teclas('Escape')).toMatch(/Acciones, botón.*contraído/);
+  // NVDA a veces se queda con el primer Esc para salir de su modo foco. Entonces no llega a la página y hay que repetirlo.
+  const cerrar = async () => {
+    const dicho = await teclas('Escape');
+    return (await page.getByRole('menu').count()) ? teclas('Escape') : dicho;
+  };
+  expect(await cerrar()).toMatch(/Acciones, botón.*contraído/);
   // En Firefox a veces se oía «expandido»: una sola vez no basta para saberlo.
-  await page.evaluate(() => { for (const t of ['keydown', 'focusin', 'focusout', 'click']) addEventListener(t, (e) => { const l = ((window as any).ev ??= []); l.push([Math.round(e.timeStamp), t, (e as KeyboardEvent).key, (e.target as Element).textContent?.slice(0, 9), document.querySelector('.pz-menu__boton')!.ariaExpanded].join(' ')); }, true); });
-  for (let i = 0; i < 9; i++) {
-    for (const t of ['Enter', 'Escape']) {
-      await teclas(t);
-      console.log('   ', await page.evaluate(() => { const w = window as any; const l = w.ev; w.ev = []; return [...(l ?? []), 'menu ' + document.querySelectorAll('[role=menu]').length, 'foco ' + document.activeElement?.textContent?.slice(0, 9)].join(' | '); }));
-    }
+  for (let i = 0; i < 5; i++) {
+    await teclas('Enter');
+    expect(await cerrar()).toMatch(/Acciones, botón.*contraído/);
   }
   await llegar(pieza(page, 'Dialogo').getByRole('button'));
   expect(await teclas('Enter')).toMatch(/Eliminar el pedido 482\?, diálogo, No se puede deshacer.*Conservar/);
@@ -88,7 +90,7 @@ test('menú, diálogo y pestañas', async ({ page, nvda }) => {
   expect(await teclas('Tab')).toMatch(/Envío, página de propiedades, Sale por la tarde/);
 });
 
-test.skip('avisos, campo, interruptor y botón', async ({ page, nvda }) => {
+test('avisos, campo, interruptor y botón', async ({ page, nvda }) => {
   await abrir(page);
   await entrar(nvda);
   const { teclas, llegar } = oido(page, nvda);
